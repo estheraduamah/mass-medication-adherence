@@ -52,8 +52,7 @@ mass-medication-adherence/
 │   ├── 09_exploratory_analysis.ipynb       # Distributions, deciles & age confounding checks
 │   ├── 10_quality_assurance.ipynb          # Missingness & sensitivity checks
 │   ├── 11_strategy_design.ipynb            # County-clustered OLS models (M1–M3) & priority ranking
-│   ├── 12_figure_making.ipynb              # Publication maps, charts & system diagrams
-│   └── test.ipynb                          # Scratchpad / validation checks
+│   └── 12_figure_making.ipynb              # Publication maps, charts & system diagrams
 ├── .gitignore
 ├── README.md
 └── requirements.txt
@@ -63,11 +62,11 @@ mass-medication-adherence/
 
 ## Data Sources & Index Construction
 All datasets were standardized and merged on 11-digit U.S. Census tract FIPS codes (`tract_fips`):
-* **2024 American Community Survey (ACS) 5-Year Estimates:** Household device/computer ownership, home internet subscriptions, poverty rate, educational attainment (`pct_bachelors_plus`), unemployment, renter share, median age, and total population (`1,620` MA tracts).
-* **FCC Broadband Data Collection:** Share of residential/business locations lacking high-speed `<100/20 Mbps` service (`1,612` MA tracts).
-* **CDC PLACES:** Tract-level crude prevalence of adults taking blood pressure medication (`BPMED_CrudePrev`, `1,597` MA tracts).
-* **NPPES Registry:** Geocoded active community and retail pharmacies across Massachusetts (`n = 1,141`).
-* **PCA Digital Exclusion Index:** Principal Component Analysis (PC1) combining four standardized digital access indicators across the complete-case analytic sample (**`n = 1,591` tracts**, mean `0.0`, right-skewed up to `+5.88`).
+- **2024 American Community Survey (ACS) 5-Year Estimates:** Household device/computer ownership, home internet subscriptions, poverty rate, educational attainment (`pct_bachelors_plus`), unemployment, renter share, median age, and total population (`1,620` MA tracts).
+- **FCC Broadband Data Collection:** Share of residential/business locations lacking high-speed `<100/20 Mbps` service (`1,612` MA tracts).
+- **CDC PLACES:** Tract-level crude prevalence of adults taking blood pressure medication (`BPMED_CrudePrev`, `1,597` MA tracts).
+- **NPPES Registry:** Geocoded active community and retail pharmacies across Massachusetts (`n = 1,141`).
+- **PCA Digital Exclusion Index:** Principal Component Analysis (PC1) combining four standardized digital access indicators across the complete-case analytic sample (**`n = 1,591` tracts**, mean `0.0`, right-skewed up to `+5.88`).
 
 ---
 
@@ -85,7 +84,7 @@ Across progressively stricter ordinary least squares (OLS) models with county-cl
 | **Model 2** | Age + SDoH Adjusted | **`+1.10 pp`** | **`[+0.48, +1.73]`** | **`0.001`** | **`0.573`** | `1,591` |
 | **Model 3** | Age + SDoH + County Fixed Effects | Positive & Robust | — | `< 0.01` | **`0.592`** | `1,591` |
 
-* **Practical Interpretation:** Each `+1 SD` increase in neighborhood digital exclusion is associated with **`+1.10 percentage points`** higher adult blood pressure medication prevalence—roughly **44 additional adults per 4,000-resident tract** (or `~130` extra adults across a 3-SD connectivity gap)—even when comparing tracts of similar age and socioeconomic status within the same county.
+- **Practical Interpretation:** Each `+1 SD` increase in neighborhood digital exclusion is associated with **`+1.10 percentage points`** higher adult blood pressure medication prevalence—roughly **44 additional adults per 4,000-resident tract** (or `~130` extra adults across a 3-SD connectivity gap)—even when comparing tracts of similar age and socioeconomic status within the same county.
 
 ### 3. Top-10 Priority Tracts (Dual $\ge 75\text{th}$ Percentile Threshold)
 Ranking tracts scoring in the top 25% statewide on **both** Digital Exclusion and BP Medication Burden (`priority_score = pct_rank(exclusion) + pct_rank(BPMED)`) identifies 10 primary intervention neighborhoods across five counties:
@@ -109,17 +108,17 @@ Spatial overlay with NPPES pharmacy coordinates confirms that these clusters (in
 
 ## Intervention Design: *The Pharmacy Bridge*
 Rather than requiring patients to own smartphones or home broadband, *The Pharmacy Bridge* places automation behind the pharmacy counter while delivering human-centered care at the counter:
-* **Communications:** Multilingual phone and landline outreach with zero patient portal or smartphone dependency (`$0` patient tech burden).
-* **Education:** Pharmacist-led 90-day medication synchronization, multi-dose blister-pack calendars, and Community Health Worker (CHW) check-ins.
-* **Innovation:** Automated back-office dispensing alerts flagging refill gaps (`PDC < 0.80` trigger) paired with *movement-as-medicine* blood pressure self-monitoring and physical activity counseling.
-* **Core Design Considerations:** Community advisory board co-design in Priority Tracts; oral-tradition-friendly outreach honoring trust in familiar neighborhood pharmacists; broadband subsidy advocacy and med-sync reimbursement alignment; and cross-sector collaboration across independent pharmacies, health systems, CHWs, local boards of health, and broadband agencies.
+- **Communications:** Multilingual phone and landline outreach with zero patient portal or smartphone dependency (`$0` patient tech burden).
+- **Education:** Pharmacist-led 90-day medication synchronization, multi-dose blister-pack calendars, and Community Health Worker (CHW) check-ins.
+- **Innovation:** Automated back-office dispensing alerts flagging refill gaps (`PDC < 0.80` trigger) paired with *movement-as-medicine* blood pressure self-monitoring and physical activity counseling.
+- **Core Design Considerations:** Community advisory board co-design in Priority Tracts; oral-tradition-friendly outreach honoring trust in familiar neighborhood pharmacists; broadband subsidy advocacy and med-sync reimbursement alignment; and cross-sector collaboration across independent pharmacies, health systems, CHWs, local boards of health, and broadband agencies.
 
 ---
 
 ## Setup & Reproduction
 
 ### 1. Environment Installation
-Install all pinned dependencies (`geopandas==1.2.0`, `matplotlib==3.11.1`, `numpy==2.2.6`, `pandas==3.1.0`, `python-dotenv==1.1.0`, `requests==2.34.2`, `scikit-learn==1.9.1`, `scipy==1.17.1`, `seaborn==0.13.2`, `statsmodels==0.15.0`):
+Install all pinned dependencies (`geopandas`, `mapclassify`, `matplotlib`, `numpy`, `pandas`, `python-dotenv`, `requests`, `scikit-learn`, `scipy`, `seaborn`, `statsmodels`, and Jupyter):
 ```bash
 pip install -r requirements.txt
 ```
@@ -131,9 +130,9 @@ pip install -r requirements.txt
 ---
 
 ## References
-* Anderson, T. "Socioeconomic Impacts of COVID-19 on Vulnerable Populations: A Global Perspective." *American Journal of Public Health*, vol. 111, no. 4, 2020.
-* Bazelon, Coleman, Paroma Sanyal, and Yong Paek. *New Brattle Study Finds the Affordable Connectivity Program Pays for Itself.* The Brattle Group, Feb. 2025.
-* Centers for Disease Control and Prevention (CDC). *Pharmacy-Based Interventions to Improve Medication Adherence.* Division for Heart Disease and Stroke Prevention, 2024.
-* Centers for Disease Control and Prevention (CDC). *PLACES: Local Data for Better Health—Taking High Blood Pressure Medication (`BPMED`).* 2025/2026.
-* Centers for Disease Control and Prevention (CDC). *Telehealth, Blood Pressure Control, and Challenges to Telehealth Access.* Best Practices Guide for Cardiovascular Disease Prevention.
-* Perzigian, Asher. "Myths vs. Reality: The High-Stakes of Medication Adherence Amid America's Expanding Pharmacy Deserts." *MedCity News*, 12 Mar. 2026.
+- Anderson, T. "Socioeconomic Impacts of COVID-19 on Vulnerable Populations: A Global Perspective." *American Journal of Public Health*, vol. 111, no. 4, 2020.
+- Bazelon, Coleman, Paroma Sanyal, and Yong Paek. *New Brattle Study Finds the Affordable Connectivity Program Pays for Itself.* The Brattle Group, Feb. 2025.
+- Centers for Disease Control and Prevention (CDC). *Pharmacy-Based Interventions to Improve Medication Adherence.* Division for Heart Disease and Stroke Prevention, 2024.
+- Centers for Disease Control and Prevention (CDC). *PLACES: Local Data for Better Health—Taking High Blood Pressure Medication (`BPMED`).* 2025/2026.
+- Centers for Disease Control and Prevention (CDC). *Telehealth, Blood Pressure Control, and Challenges to Telehealth Access.* Best Practices Guide for Cardiovascular Disease Prevention.
+- Perzigian, Asher. "Myths vs. Reality: The High-Stakes of Medication Adherence Amid America's Expanding Pharmacy Deserts." *MedCity News*, 12 Mar. 2026.
