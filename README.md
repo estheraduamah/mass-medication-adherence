@@ -1,13 +1,11 @@
-# mass-medication-adherence
-Neighborhood Digital Exclusion as a Structural Determinant of Medication Adherence in Massachusetts
 # Bridging the Digital & Cardiovascular Divide in Massachusetts
 **Spatial Targeting & Community Pharmacy Adherence Outreach Design for Hypertension**
 
 ## Overview
 Modern hypertension management increasingly relies on patient portals, smartphone refill applications, SMS reminders, and telehealth. However, roughly **50%** of patients with chronic conditions do not sustain long-term medication adherence, and residents in digitally underserved ("digitally redlined") neighborhoods often lack reliable home broadband or computing devices.
 
-This project serves as a **two-phase health-systems design framework**:
-1. **Phase 1 — Spatial Targeting Engine (Completed):** Integrates four public datasets across **1,591 Massachusetts census tracts** to measure neighborhood-level digital exclusion, test its independent association with antihypertensive medication burden, and pinpoint high-priority neighborhoods with existing brick-and-mortar pharmacy infrastructure.
+This repository (`mass-medication-adherence`) implements a **two-phase health-systems design framework**:
+1. **Phase 1 — Spatial Targeting Engine (Completed):** Integrates four public datasets across **1,591 Massachusetts census tracts** to construct a PCA Digital Exclusion Index, evaluate its independent association with antihypertensive medication burden (`BPMED`), and pinpoint high-priority neighborhoods with existing brick-and-mortar pharmacy supply.
 2. **Phase 2 — *The Pharmacy Bridge* Pilot (Proposed):** Deploys an offline-first, phone- and in-person community pharmacy outreach model inside Top-10 Priority Tracts, evaluating 6-month **Proportion of Days Covered ($\text{PDC} \ge 0.80$)** against matched control tracts.
 
 ---
@@ -15,28 +13,50 @@ This project serves as a **two-phase health-systems design framework**:
 ## Repository Structure
 
 ```text
+mass-medication-adherence/
 ├── data/
-│   ├── raw/                        # Raw ACS, FCC Broadband, CDC PLACES, and NPPES extracts
 │   └── processed/
+│       ├── analysis_codebook.csv
+│       ├── fcc_exploration_report.csv
+│       ├── ma_acs_complete_tracts.csv
+│       ├── ma_acs_percentage_variables.csv
+│       ├── ma_acs_tracts.csv
+│       ├── ma_analysis_merged.csv
 │       ├── ma_analysis_with_index.csv
+│       ├── ma_complete_tracts.csv
+│       ├── ma_county_summary.csv
+│       ├── ma_fcc_tracts.csv
+│       ├── ma_merged_tracts.csv
 │       ├── ma_nppes_pharmacies.csv
-│       ├── top10_priority_tracts.csv
-│       └── ma_county_summary.csv
-├── notebooks/
-│   ├── 01_fcc_broadband_prep.ipynb # FCC broadband location aggregation to census tracts
-│   ├── 02_cdc_places_prep.ipynb    # CDC PLACES hypertension medication (BPMED) extraction
-│   └── 03_analysis_and_figures.py  # PCA index, OLS models (M1–M3), and Figures 1–6 / Diagrams 1–3
+│       ├── ma_places_tracts.csv
+│       ├── sensitivity_summary.csv
+│       └── top10_priority_tracts.csv
 ├── figures/
 │   ├── fig01_ma_digital_exclusion_map.png
+│   ├── fig01b_county_only_map.png
 │   ├── fig02_index_histogram.png
 │   ├── fig03_age_confounding.png
 │   ├── fig04_model_comparison.png
 │   ├── fig05_bivariate_targeting_map.png
-│   ├── fig06_county_summary.png
-│   ├── diag01_two_phase_design.png
-│   ├── diag02_data_pipeline.png
-│   └── diag03_pharmacy_bridge.png
-└── README.md
+│   └── fig06_county_summary.png
+├── notebooks/
+│   ├── 00_project_setup.ipynb              # Directory paths & environment setup
+│   ├── 01_acs_collection.ipynb             # 2024 ACS 5-Year API extraction
+│   ├── 02_nppes_collection.ipynb           # NPPES Massachusetts pharmacy registry extraction
+│   ├── 03_fcc_exploration.ipynb            # FCC Broadband Data Collection exploration
+│   ├── 04_fcc_processing.ipynb             # FCC location aggregation to 11-digit census tracts
+│   ├── 05_cdc_places_collection.ipynb      # CDC PLACES hypertension medication (BPMED) extraction
+│   ├── 06_acs_processing.ipynb             # ACS device, broadband & SDoH variable construction
+│   ├── 07_data_integration.ipynb           # Master tract-level merge & codebook generation
+│   ├── 08_digital_exclusion_index.ipynb    # PCA Digital Exclusion Index construction
+│   ├── 09_exploratory_analysis.ipynb       # Distributions, deciles & age confounding checks
+│   ├── 10_quality_assurance.ipynb          # Missingness & sensitivity checks
+│   ├── 11_strategy_design.ipynb            # County-clustered OLS models (M1–M3) & priority ranking
+│   ├── 12_figure_making.ipynb              # Publication maps, charts & system diagrams
+│   └── test.ipynb                          # Scratchpad / validation checks
+├── .gitignore
+├── README.md
+└── requirements.txt
 ```
 
 ---
@@ -96,20 +116,17 @@ Rather than requiring patients to own smartphones or home broadband, *The Pharma
 
 ---
 
-## Running the Analysis
+## Setup & Reproduction
 
-### Prerequisites
+### 1. Environment Installation
+Install all pinned dependencies (`geopandas==1.2.0`, `matplotlib==3.11.1`, `numpy==2.2.6`, `pandas==3.1.0`, `python-dotenv==1.1.0`, `requests==2.34.2`, `scikit-learn==1.9.1`, `scipy==1.17.1`, `seaborn==0.13.2`, `statsmodels==0.15.0`):
 ```bash
-pip install pandas numpy matplotlib statsmodels geopandas
+pip install -r requirements.txt
 ```
 
-### Execution
-1. Place processed datasets (`ma_analysis_with_index.csv` and `ma_nppes_pharmacies.csv`) inside `data/processed/`.
-2. Run the analysis and figure generation script from the project root or `notebooks/` directory:
-```bash
-python notebooks/03_analysis_and_figures.py
-```
-All publication-ready charts (`fig01`–`fig06`) and system diagrams (`diag01`–`diag03`) will export automatically to `figures/`.
+### 2. Pipeline Execution
+1. Run notebooks `00_project_setup.ipynb` through `11_strategy_design.ipynb` sequentially in `notebooks/` to collect raw API data, build `ma_analysis_with_index.csv`, run county-clustered regressions, and export `top10_priority_tracts.csv` and `ma_county_summary.csv`.
+2. Run `notebooks/12_figure_making.ipynb` to regenerate all maps, charts, and diagrams in `figures/`.
 
 ---
 
